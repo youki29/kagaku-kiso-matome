@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【1年2学期期末テスト範囲】化学基礎まとめ｜酸と塩基</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7FA; --sheet:#FFFFFF; --ink:#1F2A44; --sub:#56627A; --rule:#D6DCE6;
+  --marker:#FFE45C; --pink:#FFB3CF; --red:#D2283C; --redsheet:#E0404F; --navy:#2B3F7A;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#131825; --sheet:#1B2232; --ink:#E7EBF3; --sub:#A3ADC2; --rule:#323C52;
+    --marker:#6B5A12; --pink:#6B2A44; --red:#FF6B7A; --redsheet:#B8303E; --navy:#9DB2F0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131825; --sheet:#1B2232; --ink:#E7EBF3; --sub:#A3ADC2; --rule:#323C52;
+  --marker:#6B5A12; --pink:#6B2A44; --red:#FF6B7A; --redsheet:#B8303E; --navy:#9DB2F0;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.35;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sheet);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+.bar{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 16px}
+.brand{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:.98rem;line-height:1.25;margin-right:auto;min-width:0}
+.brand small{display:block;font-family:inherit;font-weight:700;font-size:.68rem;color:var(--sub);letter-spacing:.02em}
+.sheetrow{max-width:880px;margin:0 auto;display:flex;justify-content:flex-end;padding:12px 16px 0}
+nav.tabs{max-width:880px;margin:0 auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav.tabs a{flex:1 0 auto;text-align:center;padding:10px 14px;text-decoration:none;color:var(--sub);font-weight:700;border-bottom:3px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--red)}
+.iconbtn{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer}
+
+main{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+.view{display:none}.view.on{display:block}
+
+/* hero */
+.hero{padding:12px 0 24px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:900;letter-spacing:.02em}
+.hero h1 .yr{display:block;font-size:.5em;color:var(--sub);font-weight:700;letter-spacing:.1em}
+.hero p{color:var(--sub);max-width:36em;margin:.8em 0 0}
+
+/* red sheet */
+mark{background:linear-gradient(transparent 45%,var(--marker) 45%);color:inherit;padding:0 .1em;border-radius:2px}
+mark.p{background:linear-gradient(transparent 45%,var(--pink) 45%)}
+body.sheet mark{background:var(--redsheet);color:transparent;cursor:pointer;user-select:none}
+body.sheet mark.open{background:linear-gradient(transparent 45%,var(--marker) 45%);color:var(--red);font-weight:700}
+.sheetbtn[aria-pressed="true"]{background:var(--redsheet);color:#fff;border-color:var(--redsheet)}
+
+/* chapters */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.toc a{display:block;padding:6px 12px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);font-size:.9rem;background:var(--sheet)}
+section.ch{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:24px 20px;margin-bottom:28px}
+section.ch > h2{font-size:1.5rem;font-weight:900}
+.pg{color:var(--sub);font-size:.85rem;margin:.2em 0 1em}
+.q{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:0 0 1.2em;font-weight:700}
+section.ch h3{font-size:1.1rem;margin:1.6em 0 .5em;padding-bottom:4px;border-bottom:1px dashed var(--rule)}
+section.ch ul{padding-left:1.2em;margin:.4em 0}
+section.ch li{margin:.25em 0}
+.box{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:1em 0;background:var(--paper)}
+.box b{color:var(--navy)}
+.sum{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin-top:1.4em}
+.sum strong{font-family:"Zen Old Mincho",serif}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tw{overflow-x:auto}
+td,th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper);white-space:nowrap}
+
+/* timeline */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+ol.tl{list-style:none;margin:0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:8px 0;position:relative}
+.tl .y{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.1rem;text-align:right}
+.tl li::after{content:"";position:absolute;left:57px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:3px solid var(--c,var(--ink))}
+.tl .ev{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
+.tl .tag{display:inline-block;font-size:.75rem;padding:0 8px;border-radius:999px;color:#fff;background:var(--c);margin-right:6px;vertical-align:2px}
+.tl .ev small{display:block;color:var(--sub);font-size:.85rem;line-height:1.6;margin-top:2px}
+.tl li.big .ev{border:2px solid var(--red)}
+
+/* cloze */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:6px 8px}
+.btn{border:1px solid var(--ink);background:var(--sheet);border-radius:6px;padding:6px 14px;cursor:pointer;font-weight:700}
+.btn.main{background:var(--ink);color:var(--paper)}
+ol.cloze{padding-left:1.6em;margin:0}
+ol.cloze li{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 10px}
+.blank{display:inline-block;min-width:5em;border:none;border-bottom:2px solid var(--red);background:transparent;color:transparent;cursor:pointer;padding:0 .3em;margin:0 .15em;line-height:1.4;text-align:center}
+.blank.open{color:var(--red);font-weight:700}
+.chlabel{display:block;font-size:.78rem;color:var(--sub)}
+
+/* qa */
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:24px 20px;min-height:220px;display:flex;flex-direction:column}
+.card .meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.85rem}
+.card .qq{font-size:1.2rem;font-weight:700;margin:18px 0;flex:1}
+.card .ans{font-family:"Zen Old Mincho",serif;font-size:1.5rem;font-weight:900;color:var(--red);min-height:1.6em;margin-bottom:16px}
+.card .ans small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:.9rem;font-weight:400;color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;min-height:44px}
+.progress{height:6px;background:var(--rule);border-radius:3px;margin:16px 0 6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.stat{color:var(--sub);font-size:.88rem}
+.empty{text-align:center;padding:40px 0;color:var(--sub)}
+
+footer{text-align:center;color:var(--sub);font-size:.8rem;padding:24px 16px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){
+  section.ch{padding:18px 14px}
+  ol.tl::before{left:46px}
+  .tl li{grid-template-columns:42px 1fr;gap:16px}
+  .tl li::after{left:41px}
+  .tl .y{font-size:.95rem}
+}
+.graph{display:block;width:100%;max-width:460px;height:auto;margin:8px auto;color:var(--ink)}
+.graph .ax{stroke:currentColor;stroke-width:1.5;fill:none}
+.graph .ln{stroke:var(--red);stroke-width:3;fill:none}
+.graph .dash{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.graph text{fill:currentColor;font-size:13px}
+.graph .nm{fill:var(--navy);font-weight:700}
+.tl .y{font-size:1rem}
+section.ch ol{padding-left:1.4em;margin:.4em 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand"><small>【1年2学期期末テスト範囲】</small>化学基礎まとめ</span>
+  </div>
+  <nav class="tabs" aria-label="ページ切り替え">
+    <a href="#summary">まとめ</a>
+    <a href="#cloze">穴埋め</a>
+    <a href="#qa">一問一答</a>
+  </nav>
+</header>
+
+<main>
+  <div class="sheetrow"><button class="iconbtn sheetbtn" id="sheetBtn" aria-pressed="false" title="重要語句を赤シートで隠す">赤シート</button></div>
+  <!-- ===== まとめ ===== -->
+  <div class="view" id="v-summary">
+    <div class="hero">
+      <h1><span class="yr">ACIDS AND BASES</span>酸と塩基</h1>
+      <p>化学基礎のプリント（2章 酸と塩基 NO.26〜33、中和滴定の実験・器具の取り扱い）を整理した自習用まとめです。上の「赤シート」を押すと、マーカー部分が隠れます。隠れた語句はタップで1つずつ確認できます。</p>
+    </div>
+    <ul class="toc">
+      <li><a href="#ch-acidbase">酸と塩基</a></li>
+      <li><a href="#ch-ph">水素イオン濃度とpH</a></li>
+      <li><a href="#ch-neutral">中和反応と塩</a></li>
+      <li><a href="#ch-titration">中和滴定</a></li>
+      <li><a href="#ch-exp">実験：食酢の中和滴定</a></li>
+    </ul>
+
+    <!-- 1節 -->
+    <section class="ch" id="ch-acidbase">
+      <h2>1節 酸と塩基</h2>
+      <p class="pg">NO.26〜27</p>
+      <h3>A 酸と塩基の性質</h3>
+      <div class="tw"><table>
+        <tr><th>酸性</th><th>塩基性</th></tr>
+        <tr><td><mark>酸っぱい</mark>味（お酢、レモン）</td><td><mark>苦い</mark>味（せっけん）。手につくと<mark>ぬるぬる</mark>する</td></tr>
+        <tr><td><mark>金属</mark>と反応して<mark>水素</mark>を発生</td><td>—</td></tr>
+        <tr><td><mark>青</mark>色リトマス紙を<mark>赤</mark>色にする</td><td><mark>赤</mark>色リトマス紙を<mark>青</mark>色にする</td></tr>
+        <tr><td><mark>塩基</mark>と反応して塩基性を打ち消す</td><td><mark>酸</mark>と反応して酸性を打ち消す</td></tr>
+        <tr><td>この性質をもつ物質＝<mark>酸</mark></td><td>この性質をもつ物質＝<mark>塩基</mark></td></tr>
+      </table></div>
+
+      <h3>B アレニウスの定義</h3>
+      <p>酸＝水に溶けて<mark>水素イオン H⁺</mark>を生じる物質、塩基＝水に溶けて<mark>水酸化物イオン OH⁻</mark>を生じる物質。</p>
+      <div class="box">
+        HCl → H⁺ ＋ Cl⁻<br>
+        H₂SO₄ → 2H⁺ ＋ SO₄²⁻<br>
+        CH₃COOH ⇄ H⁺ ＋ CH₃COO⁻（一部だけ電離するので ⇄）<br>
+        ※ HCl ＋ H₂O → <mark>H₃O⁺</mark>（<mark>オキソニウムイオン</mark>）＋ Cl⁻ と書くこともある<br><br>
+        NaOH → Na⁺ ＋ OH⁻<br>
+        Ca(OH)₂ → Ca²⁺ ＋ 2OH⁻<br>
+        NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻<br>
+        問1：HNO₃ → H⁺ ＋ NO₃⁻ ／ Ba(OH)₂ → Ba²⁺ ＋ 2OH⁻
+      </div>
+
+      <h3>C 広い意味の酸・塩基（ブレンステッド・ローリーの定義）</h3>
+      <p>酸＝H⁺を<mark>与える</mark>分子やイオン、塩基＝H⁺を<mark>受け取る</mark>分子やイオン。</p>
+      <ul>
+        <li>HCl ＋ H₂O → Cl⁻ ＋ H₃O⁺：HCl が H₂O に H⁺ を与える → HCl は<mark>酸</mark>、H₂O は<mark>塩基</mark></li>
+        <li>NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻（右向き）：H₂O が NH₃ に H⁺ を与える → H₂O は<mark>酸</mark>、NH₃ は<mark>塩基</mark></li>
+        <li>左向き：NH₄⁺ が OH⁻ に H⁺ を与える → NH₄⁺ は<mark>酸</mark>、OH⁻ は<mark>塩基</mark></li>
+        <li>H₂O は HCl に対しては<mark>塩基</mark>、NH₃ に対しては<mark>酸</mark>としてはたらく → <mark>相手によって</mark>どちらになるか決まる</li>
+      </ul>
+      <div class="tw"><table>
+        <tr><th>定義</th><th>考え方</th></tr>
+        <tr><td><mark>アレニウス</mark></td><td>H⁺を生じるか、OH⁻を生じるかで物質を<mark>分類</mark>する。反応する相手と<mark>無関係</mark>に決まる</td></tr>
+        <tr><td><mark>ブレンステッド・ローリー</mark></td><td>ある化学反応での<mark>H⁺のやりとり</mark>に注目する。<mark>反応する相手</mark>によって決まる</td></tr>
+      </table></div>
+      <div class="box"><b>練習（下線部は酸？塩基？）</b><br>
+        (1) H₂O＋H₂O ⇄ <u>H₃O⁺</u>＋OH⁻ → <mark>酸</mark><br>
+        (2) H₂O＋HCO₃⁻ ⇄ H₂CO₃＋<u>OH⁻</u> → <mark>塩基</mark><br>
+        (3) <u>HCO₃⁻</u>＋OH⁻ → CO₃²⁻＋H₂O → <mark>酸</mark>（OH⁻ に H⁺ を与えて CO₃²⁻ になる）<br>
+        (4) <u>Cu(OH)₂</u>＋2HCl → CuCl₂＋2H₂O → <mark>塩基</mark>（HCl から H⁺ を受け取る）</div>
+
+      <h3>D 酸と塩基の価数</h3>
+      <ul>
+        <li>酸の価数＝電離して H⁺ になることができる H の<mark>数</mark>（HCl…<mark>1価</mark>、H₂SO₄…<mark>2価</mark>）</li>
+        <li>塩基の価数＝電離して OH⁻ になることができる OH の数、または受け取ることができる H⁺ の数（NaOH…1価、Ca(OH)₂…<mark>2価</mark>、NH₃…<mark>1価</mark>：NH₄⁺になる）</li>
+        <li>問3：HNO₃ 1価、H₂SO₄ 2価、CH₃COOH <mark>1価</mark>、H₃PO₄ <mark>3価</mark>、NH₃ 1価、Ba(OH)₂ 2価、Fe(OH)₂ 2価</li>
+      </ul>
+
+      <h3>E 酸と塩基の強弱</h3>
+      <p><mark>電離度</mark> α＝酸や塩基などの電解質が水溶液中で電離している<mark>程度</mark>。</p>
+      <div class="box">α ＝ <mark>電離した</mark>酸（塩基）の物質量〔mol〕 ÷ <mark>溶解した</mark>酸（塩基）の物質量〔mol〕（モル濃度どうしでもよい）<br>
+        例：HCl は 60個中60個が電離 → α＝1。CH₃COOH は 60個中1個 → α＝1/60≒0.017<br>
+        例：0.20 mol 溶かして 0.0050 mol 電離 → α＝0.0050/0.20＝0.025（2.5%）</div>
+      <div class="tw"><table>
+        <tr><th>分類</th><th>電離のようす</th><th>例</th></tr>
+        <tr><td><mark>強酸</mark></td><td>ほとんど完全に電離</td><td>HCl → H⁺＋Cl⁻</td></tr>
+        <tr><td><mark>強塩基</mark></td><td>ほとんど完全に電離</td><td>NaOH → Na⁺＋OH⁻</td></tr>
+        <tr><td><mark>弱酸</mark></td><td>一部だけが電離</td><td>CH₃COOH ⇄ H⁺＋CH₃COO⁻</td></tr>
+        <tr><td><mark>弱塩基</mark></td><td>一部だけが電離</td><td>NH₃＋H₂O ⇄ NH₄⁺＋OH⁻</td></tr>
+      </table></div>
+      <div class="tw"><table>
+        <tr><th>価数</th><th>強酸</th><th>弱酸</th><th>強塩基</th><th>弱塩基</th></tr>
+        <tr><td>1</td><td><mark>塩化水素 HCl</mark><br><mark>硝酸 HNO₃</mark></td><td><mark>酢酸 CH₃COOH</mark></td><td><mark>水酸化ナトリウム NaOH</mark><br><mark>水酸化カリウム KOH</mark></td><td><mark>アンモニア NH₃</mark></td></tr>
+        <tr><td>2</td><td><mark>硫酸 H₂SO₄</mark></td><td>硫化水素 H₂S<br>シュウ酸 (COOH)₂<br>二酸化炭素 CO₂</td><td><mark>水酸化カルシウム Ca(OH)₂</mark><br><mark>水酸化バリウム Ba(OH)₂</mark></td><td>水酸化銅(Ⅱ) Cu(OH)₂<br>水酸化鉄(Ⅱ) Fe(OH)₂</td></tr>
+        <tr><td>3</td><td>—</td><td>リン酸 H₃PO₄</td><td>—</td><td>—</td></tr>
+      </table></div>
+      <ul>
+        <li>酸・塩基の強弱は<mark>電離度</mark>の大小で決まる（<mark>価数</mark>は関係ない）</li>
+        <li>同じ物質でも電離度は<mark>濃度</mark>によって変化する</li>
+        <li>強酸・強塩基は濃度に関わらず電離度は<mark>ほぼ1</mark></li>
+        <li>弱酸・弱塩基は濃度が小さくなるほど電離度は<mark>大きく</mark>なる（酢酸：1.0 mol/L で 0.0052 → 1.0×10⁻⁶ mol/L で 0.97）</li>
+      </ul>
+    </section>
+
+    <!-- 2節 -->
+    <section class="ch" id="ch-ph">
+      <h2>2節 水素イオン濃度とpH</h2>
+      <p class="pg">NO.28〜29</p>
+      <h3>A 水素イオン濃度</h3>
+      <ul>
+        <li>純水はごくわずかに<mark>電気伝導性</mark>を示す → 水分子の<mark>一部</mark>が電離しているため：H₂O ⇄ H⁺＋OH⁻</li>
+        <li><mark>水素イオン濃度</mark>＝H⁺のモル濃度。[H⁺]で表す（酸性の素）</li>
+        <li><mark>水酸化物イオン濃度</mark>＝OH⁻のモル濃度。[OH⁻]で表す（塩基性の素）</li>
+        <li>純水（25℃）では [H⁺]＝[OH⁻]＝<mark>1.0×10⁻⁷</mark> mol/L。[H⁺]＝[OH⁻]の水溶液を<mark>中性</mark>の水溶液という</li>
+        <li>純水に酸を溶かすと<mark>酸性</mark>：[H⁺]が1×10⁻⁷ mol/Lより<mark>増加</mark>し、[OH⁻]は<mark>減少</mark></li>
+        <li>純水に塩基を溶かすと<mark>塩基性</mark>：[OH⁻]が<mark>増加</mark>し、[H⁺]は<mark>減少</mark>。一方が決まれば他方も決まる</li>
+      </ul>
+      <div class="box">→ 酸性・塩基性の強さは<mark>[H⁺]だけ</mark>で表せる<br>
+        酸性　[H⁺] ＞ 1×10⁻⁷ mol/L ＞ [OH⁻]<br>
+        中性　[H⁺] ＝ 1×10⁻⁷ mol/L ＝ [OH⁻]<br>
+        塩基性 [H⁺] ＜ 1×10⁻⁷ mol/L ＜ [OH⁻]</div>
+
+      <h3>B 水素イオン濃度とpH</h3>
+      <div class="box">[H⁺] ＝ <mark>酸の価数</mark> × <mark>酸のモル濃度</mark> × <mark>電離度</mark>〔mol/L〕<br>
+        [OH⁻] ＝ <mark>塩基の価数</mark> × 塩基のモル濃度 × 電離度〔mol/L〕<br>
+        例（問5）：5.0×10⁻³ mol/L の硫酸（2価、電離度1）→ [H⁺]＝2×5.0×10⁻³×1＝<mark>1.0×10⁻²</mark> mol/L</div>
+      <ul>
+        <li><mark>pH</mark>（<mark>水素イオン指数</mark>）：[H⁺]はわずかな酸や塩基でも大きく変化するので、[H⁺]＝<mark>10⁻ⁿ</mark> mol/L のとき pH＝<mark>n</mark> と表す</li>
+        <li>酸性 pH <mark>＜</mark> 7、中性 pH <mark>＝</mark> 7、塩基性 pH <mark>＞</mark> 7</li>
+        <li>pH が1小さくなると、[H⁺]は<mark>10倍</mark>になる</li>
+        <li>0.1 mol/L 水溶液の pH の例：HCl は約1、CH₃COOH は約3、NaCl は7、NH₃ は約11、NaOH は約13</li>
+        <li>身のまわり：レモン・胃液は強い酸性、しょうゆ・牛乳は弱い酸性、血液・涙はほぼ中性（弱い塩基性）、セッケン水は塩基性</li>
+      </ul>
+
+      <h3>C pH指示薬とpHの測定</h3>
+      <p><mark>pH指示薬</mark>＝水溶液のpHによって色が変化する薬品（中和滴定の実験で使う）。種類によって<mark>変色域</mark>（色が<mark>変わる</mark>範囲）が異なる。</p>
+      <div class="tw"><table>
+        <tr><th>指示薬</th><th>変色域（pH）</th><th>色の変化（酸性側 → 塩基性側）</th></tr>
+        <tr><td><mark>メチルオレンジ</mark>（MO）</td><td><mark>3.1〜4.4</mark></td><td><mark>赤</mark>色 → <mark>黄</mark>色</td></tr>
+        <tr><td><mark>メチルレッド</mark>（MR）</td><td>4.2〜6.2</td><td>赤色 → 黄色</td></tr>
+        <tr><td><mark>ブロモチモールブルー</mark>（BTB）</td><td>6.0〜7.6</td><td><mark>黄</mark>色 → <mark>緑</mark>色 → <mark>青</mark>色</td></tr>
+        <tr><td><mark>フェノールフタレイン</mark>（PP）</td><td><mark>8.0〜9.8</mark></td><td><mark>無</mark>色 → <mark>赤</mark>色</td></tr>
+      </table></div>
+      <p><mark>万能pH試験紙</mark>＝いくつかのpH指示薬を混合して、ろ紙に染み込ませたもの。</p>
+    </section>
+
+    <!-- 3節 -->
+    <section class="ch" id="ch-neutral">
+      <h2>3節 中和反応と塩の生成</h2>
+      <p class="pg">NO.30〜31</p>
+      <h3>A 中和反応</h3>
+      <p><mark>中和</mark>＝酸と塩基が反応して、互いの<mark>性質</mark>を打ち消し合うこと。その反応を<mark>中和反応</mark>という。</p>
+      <div class="box">例：塩酸と水酸化ナトリウム水溶液<br>
+        HCl ＋ NaOH → NaCl ＋ H₂O<br>
+        イオンで表すと H⁺＋Cl⁻＋Na⁺＋OH⁻ → Na⁺＋Cl⁻＋H₂O<br>
+        Na⁺ と Cl⁻ は変化しないので除くと <mark>H⁺ ＋ OH⁻ → H₂O</mark><br>
+        → 中和は、酸から生じる<mark>H⁺</mark>と塩基から生じる<mark>OH⁻</mark>が結合し、<mark>H₂O</mark>が生成する反応</div>
+      <ul>
+        <li><b>中和反応式の書き方</b>：① 左辺に酸と塩基を書く → ② 左辺の酸と塩基をすべてイオンにする → ③ H⁺とOH⁻から右辺に<mark>水</mark>をつくる → ④ 残ったイオンで生成物（塩）をつくる</li>
+        <li>問7：CH₃COOH＋NaOH → CH₃COONa＋H₂O ／ 2HCl＋Ca(OH)₂ → CaCl₂＋<mark>2</mark>H₂O ／ H₂SO₄＋2NaOH → Na₂SO₄＋<mark>2</mark>H₂O</li>
+      </ul>
+
+      <h3>B 塩の種類</h3>
+      <p><mark>塩</mark>＝中和反応で、酸の<mark>陰イオン</mark>と塩基の<mark>陽イオン</mark>から生成した化合物。</p>
+      <div class="tw"><table>
+        <tr><th>種類</th><th>組成</th><th>例（もとの酸＋もとの塩基）</th></tr>
+        <tr><td><mark>正塩</mark></td><td>酸のHも塩基のOHも残っていない</td><td>NaCl（HCl＋NaOH）、CH₃COONa（CH₃COOH＋NaOH）、NH₄Cl（HCl＋NH₃）、Na₂SO₄（H₂SO₄＋NaOH）</td></tr>
+        <tr><td><mark>酸性塩</mark></td><td>酸の<mark>H</mark>が残っている</td><td>NaHCO₃ 炭酸水素ナトリウム（H₂CO₃＋NaOH）、NaHSO₄ 硫酸水素ナトリウム（H₂SO₄＋NaOH）</td></tr>
+        <tr><td><mark>塩基性塩</mark></td><td>塩基の<mark>OH</mark>が残っている</td><td>CaCl(OH) 塩化水酸化カルシウム（HCl＋Ca(OH)₂）、CuCl(OH) 塩化水酸化銅(Ⅱ)（HCl＋Cu(OH)₂）</td></tr>
+      </table></div>
+
+      <h3>塩の注意点：分類と水溶液の性質は別</h3>
+      <ul>
+        <li>塩の分類（正塩・酸性塩・塩基性塩）は塩の<mark>組成</mark>によるもの。水溶液が示す性質とは<mark>関係ない</mark></li>
+        <li>例：硫酸水素ナトリウム NaHSO₄ は<mark>酸性塩</mark>で、水溶液は<mark>酸性</mark></li>
+        <li>例：炭酸水素ナトリウム NaHCO₃ は<mark>酸性塩</mark>なのに、水溶液は<mark>塩基性</mark></li>
+      </ul>
+      <div class="tw"><table>
+        <tr><th>正塩</th><th>水溶液</th><th>酸と塩基</th><th>もとの酸</th><th>もとの塩基</th></tr>
+        <tr><td>NaCl</td><td><mark>中性</mark></td><td>強酸＋強塩基</td><td>HCl</td><td>NaOH</td></tr>
+        <tr><td>KNO₃</td><td><mark>中性</mark></td><td>強酸＋強塩基</td><td>HNO₃</td><td>KOH</td></tr>
+        <tr><td>NH₄Cl</td><td><mark>酸性</mark></td><td>強酸＋弱塩基</td><td>HCl</td><td>NH₃</td></tr>
+        <tr><td>(NH₄)₂SO₄</td><td><mark>酸性</mark></td><td>強酸＋弱塩基</td><td>H₂SO₄</td><td>NH₃</td></tr>
+        <tr><td>CH₃COONa</td><td><mark>塩基性</mark></td><td>弱酸＋強塩基</td><td>CH₃COOH</td><td>NaOH</td></tr>
+        <tr><td>Na₂SO₃</td><td><mark>塩基性</mark></td><td>弱酸＋強塩基</td><td>H₂SO₃</td><td>NaOH</td></tr>
+      </table></div>
+      <p>→ 正塩の水溶液は、もとの酸と塩基のうち<mark>強いほう</mark>の性質を示す。</p>
+
+      <h3>弱酸・弱塩基・揮発性の酸の遊離</h3>
+      <div class="tw"><table>
+        <tr><th>反応</th><th>しくみ</th><th>例</th></tr>
+        <tr><td><mark>弱酸の遊離</mark></td><td>弱酸の塩＋強酸 → 強酸の塩＋弱酸</td><td>CH₃COONa＋HCl → NaCl＋<mark>CH₃COOH</mark>（酢酸）</td></tr>
+        <tr><td><mark>弱塩基の遊離</mark></td><td>弱塩基の塩＋強塩基 → 強塩基の塩＋弱塩基</td><td>NH₄Cl＋NaOH → <mark>NaCl</mark>＋<mark>NH₃</mark>（アンモニア）＋H₂O</td></tr>
+        <tr><td><mark>揮発性の酸の遊離</mark></td><td>揮発性の酸の塩＋不揮発性の酸 → 不揮発性の酸の塩＋揮発性の酸</td><td>NaCl＋H₂SO₄（<mark>濃硫酸</mark>、加熱）→ <mark>HCl</mark>（塩化水素、気体）＋NaHSO₄</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 4節 -->
+    <section class="ch" id="ch-titration">
+      <h2>4節 中和滴定</h2>
+      <p class="pg">NO.32〜33、器具の取り扱いプリント</p>
+      <h3>A 中和反応の量的関係</h3>
+      <ul>
+        <li>中和するには、体積だけでなく<mark>濃度</mark>も重要（濃い酸なら少ない体積で中和できる）</li>
+        <li>物質量〔mol〕＝<mark>モル濃度</mark>〔mol/L〕×<mark>体積</mark>〔L〕を代入して考える</li>
+      </ul>
+      <div class="box">酸（a価、c mol/L、V L）と塩基（b価、c′ mol/L、V′ L）がちょうど中和するとき<br>
+        <b>H⁺の物質量 ＝ OH⁻の物質量</b><br>
+        <mark>a c V ＝ b c′ V′</mark><br>
+        （酸の物質量×酸の価数 ＝ 塩基の物質量×塩基の価数）</div>
+      <div class="box"><b>例（問11）</b> 0.10 mol/L の硫酸 x mL で、水酸化ナトリウム 0.20 g（式量40）を中和する<br>
+        2 × 0.10 × x/1000 ＝ 1 × 0.20/40 → x ＝ <mark>25</mark> mL</div>
+      <ul>
+        <li>酢酸のように電離度の<mark>小さい</mark>弱酸を強塩基で中和するときも、中和反応の量的関係には<mark>影響しない</mark></li>
+        <li>理由：電離している一部の H⁺ が OH⁻ に中和されても、<mark>次々</mark>に新しく H⁺ が電離して中和されるため。これが繰り返されて最終的にすべて中和される</li>
+      </ul>
+
+      <h3>B 中和滴定</h3>
+      <ul>
+        <li><mark>中和滴定</mark>＝中和反応の<mark>量的関係</mark>から、濃度がわかっている酸（塩基）を使って、濃度のわからない塩基（酸）の濃度を決める操作</li>
+        <li><mark>標準溶液</mark>＝滴定に使う、濃度が<mark>正確</mark>にわかっている溶液</li>
+        <li><mark>中和点</mark>＝酸と塩基が過不足なく反応して、中和が<mark>終了</mark>する点。適当な<mark>指示薬</mark>で知ることができる</li>
+        <li>指示薬の変色で測定操作を終える点＝<mark>終点</mark></li>
+      </ul>
+      <div class="tw"><table>
+        <tr><th>器具</th><th>目的</th><th>洗浄</th><th>加熱乾燥</th></tr>
+        <tr><td><mark>ホールピペット</mark></td><td>一定<mark>体積</mark>の溶液を<mark>正確</mark>にはかり取る。標線まで入れた溶液を移すと、その体積（<mark>流出量</mark>）が表示の体積になる</td><td rowspan="2"><mark>共洗い</mark>してから使う</td><td rowspan="3"><mark>不可</mark></td></tr>
+        <tr><td><mark>ビュレット</mark></td><td>滴下した溶液の体積を正確にはかる。滴下前後の目盛りの差から求める。目盛りは上が<mark>0</mark>で、下が<mark>大きく</mark>なる</td></tr>
+        <tr><td><mark>メスフラスコ</mark></td><td>一定濃度の溶液（標準溶液）をつくったり、溶液を<mark>希釈</mark>したりする。標線まで入れた溶液の体積（<mark>内容量</mark>）が表示の体積になる</td><td rowspan="2"><mark>純水</mark>でぬれたまま使ってよい</td></tr>
+        <tr><td><mark>コニカルビーカー</mark></td><td><mark>中和反応</mark>を行う器具。濃度を調べたい水溶液を入れる。<mark>三角フラスコ</mark>でも代用できる</td><td><mark>可</mark></td></tr>
+      </table></div>
+      <ul>
+        <li><b>共洗い</b>：純水でぬれた器具を使うと、中の溶液が純水で<mark>薄まって</mark>しまう → これから使う溶液で内壁を数回洗ってから使う</li>
+        <li>メスフラスコ・コニカルビーカーは、純水で薄まっても溶液中の溶質の<mark>物質量</mark>はすでに決まっているので、結果に影響しない</li>
+        <li>体積を正確にはかるガラス器具は<mark>加熱乾燥</mark>してはいけない → 加熱するとガラスの<mark>熱膨張</mark>で変形し、体積を<mark>正確に</mark>はかれなくなる</li>
+      </ul>
+      <div class="box"><b>安全ピペッターの使い方</b><br>
+        ① 安全ピペッターをホールピペットの上端につける<br>
+        ② <mark>A</mark>を押しながら球を押して中の空気を抜き、Aを離す → 球がへこんだままになる<br>
+        ③ ホールピペットの下端を溶液につけ、<mark>S</mark>を押す → 溶液がピペットに吸い上げられる<br>
+        ④ 標線より少し上まで吸い上げたら S を離し、<mark>E</mark>を押す → 溶液が出てくる<br>
+        ⑤ ホールピペットの標線に<mark>メニスカス</mark>（液面のへこみの底）を合わせる<br>
+        ⑥ E を押して、メスフラスコ（コニカルビーカー）に溶液を移す</div>
+
+      <h3>C 滴定曲線</h3>
+      <ul>
+        <li><mark>滴定曲線</mark>＝加えた酸または塩基の水溶液の<mark>体積</mark>と、混合水溶液の pH の関係を示した曲線</li>
+        <li><mark>pHジャンプ</mark>：中和点付近では急激に pH が<mark>変化</mark>する → 指示薬の色が急に<mark>変わる</mark></li>
+        <li>酸に塩基を滴下すると右<mark>上がり</mark>、塩基に酸を滴下すると右<mark>下がり</mark>の滴定曲線になる</li>
+      </ul>
+      <div class="tw"><table>
+        <tr><th>組み合わせ</th><th>中和点の水溶液</th><th>pHジャンプ</th><th>使える指示薬</th></tr>
+        <tr><td>強酸－強塩基</td><td><mark>中性</mark></td><td>大きい（約3〜11）</td><td>メチルオレンジ・フェノールフタレインの<mark>どちらも</mark></td></tr>
+        <tr><td>弱酸－強塩基</td><td><mark>塩基性</mark></td><td>塩基性側（約7〜11）</td><td><mark>フェノールフタレイン</mark></td></tr>
+        <tr><td>強酸－弱塩基</td><td><mark>酸性</mark></td><td>酸性側（約3〜7）</td><td><mark>メチルオレンジ</mark></td></tr>
+        <tr><td>弱酸－弱塩基</td><td>場合による</td><td><mark>わずか</mark></td><td>使えない（×）</td></tr>
+      </table></div>
+      <p>※ pHジャンプの範囲はグラフから読んだおおよその値です。</p>
+    </section>
+
+    <!-- 実験 -->
+    <section class="ch" id="ch-exp">
+      <h2>実験：中和滴定〜食酢中の酢酸の濃度</h2>
+      <p class="pg">実験プリント（教科書 p.148〜151）</p>
+      <ul>
+        <li>器具：<mark>ホールピペット</mark>・安全ピペッター、<mark>ビュレット</mark>、<mark>メスフラスコ</mark>（100 mL）、<mark>コニカルビーカー</mark>×4</li>
+        <li>試薬：濃度不明の食酢、標準溶液＝<mark>0.10 mol/L 水酸化ナトリウム水溶液</mark>、指示薬＝<mark>フェノールフタレイン</mark>（弱酸－強塩基なので）</li>
+      </ul>
+      <h3>1）滴定の準備</h3>
+      <ol>
+        <li>食酢原液 10 mL を<mark>ホールピペット</mark>ではかり取り、<mark>メスフラスコ</mark>に入れて標線まで純水を入れ、ふたをしてよく混ぜる → <mark>10倍</mark>に希釈</li>
+        <li>ホールピペットを、10倍に希釈した食酢で<mark>共洗い</mark>する</li>
+        <li>ビュレットのコックが閉じていることを確認して NaOH 水溶液を入れ、コックを開いて<mark>ビュレット下部の空気</mark>を抜く</li>
+      </ol>
+      <h3>2）中和滴定</h3>
+      <ol>
+        <li>希釈した食酢 10 mL をホールピペットでコニカルビーカーにとり、フェノールフタレインを1〜2滴加える</li>
+        <li>ビュレットの目盛りを<mark>小数第2位</mark>（100分の1 mL）まで読む</li>
+        <li>コックをゆっくり開いて1滴ずつ滴下し、コニカルビーカーを静かに振って混ぜる（コックは<mark>ガラス</mark>を持ってひねる）</li>
+        <li>赤色が消えにくくなったら滴下速度を落とし、溶液全体が<mark>薄い赤色</mark>になったら滴下をやめる → このときの滴下体積を<mark>中和点</mark>とする</li>
+        <li>これを数回繰り返し、<mark>平均値</mark>を求める</li>
+      </ol>
+      <div class="box"><b>計算の例</b>（NaOH の滴下量の平均が 7.10 mL のとき）<br>
+        (1) 量的関係：酸の物質量×酸の価数＝塩基の物質量×塩基の価数<br>
+        　1 × X × 10/1000 ＝ 1 × 0.10 × 7.10/1000<br>
+        (2) 10倍希釈した食酢の酢酸：X ≒ <mark>0.071</mark> mol/L<br>
+        (3) 食酢原液（希釈前）：0.071 × 10 ≒ <mark>0.71</mark> mol/L<br>
+        (4) 質量パーセント濃度（酢酸 分子量60、密度 1.0 g/cm³）：原液1 L＝1000 g に 0.71×60≒42.6 g → <mark>約4.3%</mark></div>
+      <p>※ 数値は実験結果の一例です。自分の班の値で計算し直してください。</p>
+    </section>
+  </div>
+
+  <!-- ===== 穴埋め ===== -->
+  <div class="view" id="v-cloze">
+    <div class="hero"><h1><span class="yr">FILL IN THE BLANKS</span>穴埋め問題</h1>
+      <p>赤い下線をタップすると答えが出ます。もう一度タップで隠れます。</p></div>
+    <div class="tools">
+      <select id="clozeCh" aria-label="単元を選ぶ"></select>
+      <button class="btn" id="clozeShow">全部見る</button>
+      <button class="btn" id="clozeHide">全部隠す</button>
+      <button class="btn" id="clozeShuffle">シャッフル</button>
+      <button class="btn" id="clozeReset">元の順に戻す</button>
+    </div>
+    <ol class="cloze" id="clozeList"></ol>
+  </div>
+
+  <!-- ===== 一問一答 ===== -->
+  <div class="view" id="v-qa">
+    <div class="hero"><h1><span class="yr">Q &amp; A</span>一問一答</h1>
+      <p>答えを確認したら「覚えた」か「もう一回」を選びます。「覚えた」の記録はこのブラウザに保存されます。</p></div>
+    <div class="tools">
+      <select id="qaCh" aria-label="単元を選ぶ"></select>
+      <select id="qaMode" aria-label="出題範囲">
+        <option value="todo">まだ覚えていない問題だけ</option>
+        <option value="all">すべての問題</option>
+      </select>
+      <button class="btn" id="qaReset">記録をリセット</button>
+    </div>
+    <div id="qaBox"></div>
+    <div class="progress"><span id="qaBar"></span></div>
+    <div class="stat" id="qaStat"></div>
+  </div>
+</main>
+<footer>化学基礎 授業プリント（2章 酸と塩基）をもとに作成した自習用まとめ</footer>
+
+<script>
+const CH = {
+  acidbase:"1節 酸と塩基",
+  ph:"2節 水素イオン濃度とpH",
+  neutral:"3節 中和反応と塩",
+  titration:"4節 中和滴定",
+  exp:"実験 食酢の中和滴定"
+};
+
+/* ---------- 穴埋めデータ ---------- */
+const CLOZE = [
+  ["acidbase","酸性の水溶液は[青]色リトマス紙を[赤]色にし、金属と反応して[水素]を発生する。"],
+  ["acidbase","塩基性の水溶液は[苦い]味があり、手につくと[ぬるぬる]する。"],
+  ["acidbase","アレニウスの定義では、酸は水に溶けて[水素イオン]H⁺を生じる物質、塩基は[水酸化物イオン]OH⁻を生じる物質である。"],
+  ["acidbase","HCl＋H₂O → [H₃O⁺]＋Cl⁻ のH₃O⁺を[オキソニウムイオン]という。"],
+  ["acidbase","ブレンステッド・ローリーの定義では、酸はH⁺を[与える]分子やイオン、塩基はH⁺を[受け取る]分子やイオンである。"],
+  ["acidbase","H₂OはHClに対しては[塩基]、NH₃に対しては[酸]としてはたらく。"],
+  ["acidbase","アレニウスの定義では酸・塩基は反応する相手と[無関係]に決まり、ブレンステッド・ローリーの定義では[反応する相手]によって決まる。"],
+  ["acidbase","電離してH⁺となることができるHの数を酸の[価数]という。"],
+  ["acidbase","H₂SO₄は[2]価の酸、H₃PO₄は[3]価の酸である。"],
+  ["acidbase","NH₃はH⁺を1個受け取ってNH₄⁺になるので[1]価の塩基である。"],
+  ["acidbase","電解質が水溶液中で電離している程度を[電離度]という。"],
+  ["acidbase","電離度＝[電離した]酸の物質量÷[溶解した]酸の物質量。"],
+  ["acidbase","水溶液中でほとんど完全に電離する酸を[強酸]、一部だけが電離する酸を[弱酸]という。"],
+  ["acidbase","酸・塩基の強弱は[電離度]の大小で決まり、[価数]は関係ない。"],
+  ["acidbase","弱酸・弱塩基は、濃度が小さくなるほど電離度は[大きく]なる。"],
+  ["ph","純水はごくわずかに[電気伝導性]を示す。これは水分子の[一部]が電離しているためである。"],
+  ["ph","25℃の純水では、H⁺とOH⁻のモル濃度はどちらも[1.0×10⁻⁷] mol/Lである。"],
+  ["ph","純水に酸を溶かすと、水素イオン濃度は[増加]し、水酸化物イオン濃度は[減少]する。"],
+  ["ph","[H⁺]＝酸の[価数]×酸の[モル濃度]×[電離度]。"],
+  ["ph","[H⁺]＝10⁻ⁿ mol/L のとき、pH＝[n]と表す。pHを[水素イオン指数]ともいう。"],
+  ["ph","酸性はpH[＜]7、中性はpH＝7、塩基性はpH[＞]7。"],
+  ["ph","pHが1小さくなると、水素イオン濃度は[10]倍になる。"],
+  ["ph","指示薬の色が変わるpHの範囲を[変色域]という。"],
+  ["ph","メチルオレンジの変色域はpH[3.1〜4.4]で、酸性側で[赤]色、塩基性側で[黄]色になる。"],
+  ["ph","フェノールフタレインの変色域はpH[8.0〜9.8]で、酸性側で[無]色、塩基性側で[赤]色になる。"],
+  ["ph","BTBは酸性で[黄]色、中性で[緑]色、塩基性で[青]色になる。"],
+  ["ph","いくつかのpH指示薬を混ぜてろ紙に染み込ませたものを[万能pH試験紙]という。"],
+  ["neutral","酸と塩基が反応して互いの[性質]を打ち消し合うことを中和といい、その反応を[中和反応]という。"],
+  ["neutral","中和反応をイオン反応式で表すと、[H⁺]＋[OH⁻] → H₂O となる。"],
+  ["neutral","中和反応で、酸の[陰イオン]と塩基の[陽イオン]から生成した化合物を[塩]という。"],
+  ["neutral","酸のHも塩基のOHも残っていない塩を[正塩]という。"],
+  ["neutral","酸のHが残っている塩を[酸性塩]、塩基のOHが残っている塩を[塩基性塩]という。"],
+  ["neutral","塩の分類は塩の[組成]によるもので、水溶液の性質とは関係ない。"],
+  ["neutral","炭酸水素ナトリウムNaHCO₃は[酸性塩]だが、水溶液は[塩基性]を示す。"],
+  ["neutral","NH₄Clは強酸と弱塩基からなる正塩で、水溶液は[酸性]を示す。"],
+  ["neutral","CH₃COONaは弱酸と強塩基からなる正塩で、水溶液は[塩基性]を示す。"],
+  ["neutral","弱酸の塩に強酸を加えると、強酸の塩と[弱酸]ができる。これを[弱酸の遊離]という。"],
+  ["neutral","NH₄Cl＋NaOH → NaCl＋[NH₃]＋H₂O の反応は[弱塩基の遊離]である。"],
+  ["neutral","NaClに濃硫酸を加えて加熱すると、[塩化水素]が気体となって発生する。"],
+  ["titration","中和するとき、酸のH⁺の物質量と塩基の[OH⁻]の物質量は等しい。式で表すと[acV]＝[bc′V′]。"],
+  ["titration","物質量＝[モル濃度]×[体積]を代入して量的関係の式をつくる。"],
+  ["titration","弱酸でも強塩基で中和するときの量的関係には[影響しない]。"],
+  ["titration","濃度がわかっている酸（塩基）を用いて、濃度のわからない塩基（酸）の濃度を決める操作を[中和滴定]という。"],
+  ["titration","滴定のために使われる、濃度が正確にわかっている溶液を[標準溶液]という。"],
+  ["titration","酸と塩基が過不足なく反応して中和が終了する点を[中和点]、指示薬の変色で操作を終える点を[終点]という。"],
+  ["titration","一定体積の溶液を正確にはかり取る器具を[ホールピペット]という。"],
+  ["titration","滴下した溶液の体積をはかる器具を[ビュレット]といい、目盛りは上が[0]である。"],
+  ["titration","一定濃度の溶液をつくったり、溶液を希釈したりする器具を[メスフラスコ]という。"],
+  ["titration","中和反応を行う器具を[コニカルビーカー]といい、三角フラスコで代用できる。"],
+  ["titration","使用する溶液で器具の内壁を数回洗ってから使う操作を[共洗い]という。"],
+  ["titration","体積を正確にはかるガラス器具は、[熱膨張]で変形するので[加熱乾燥]してはいけない。"],
+  ["titration","ホールピペットの標線には、液面のへこみである[メニスカス]を合わせる。"],
+  ["titration","加えた酸または塩基の体積と混合水溶液のpHの関係を示した曲線を[滴定曲線]という。"],
+  ["titration","中和点付近で急激にpHが変化することを[pHジャンプ]という。"],
+  ["titration","弱酸－強塩基の中和滴定では、指示薬に[フェノールフタレイン]を使う。"],
+  ["titration","強酸－弱塩基の中和滴定では、指示薬に[メチルオレンジ]を使う。"],
+  ["exp","食酢を10倍に希釈するとき、食酢10 mLを[ホールピペット]ではかり取り、[メスフラスコ]に入れて標線まで純水を加える。"],
+  ["exp","食酢の中和滴定では、標準溶液に[水酸化ナトリウム]水溶液、指示薬に[フェノールフタレイン]を使う。"],
+  ["exp","ビュレットの目盛りは[小数第2位]（100分の1 mL）まで読み取る。"],
+  ["exp","溶液全体が[薄い赤色]になったら滴下をやめ、そのときの滴下量を中和点とする。"]
+];
+
+/* ---------- 一問一答データ ---------- */
+const QA = [
+  ["acidbase","青色リトマス紙を赤色にするのは、酸性・塩基性のどちら？","酸性"],
+  ["acidbase","アレニウスの定義で、水に溶けてH⁺を生じる物質は？","酸"],
+  ["acidbase","アレニウスの定義で、水に溶けてOH⁻を生じる物質は？","塩基"],
+  ["acidbase","H₃O⁺の名前は？","オキソニウムイオン"],
+  ["acidbase","ブレンステッド・ローリーの定義で、H⁺を与える分子やイオンは？","酸"],
+  ["acidbase","NH₃＋H₂O ⇄ NH₄⁺＋OH⁻（右向き）で、H₂Oは酸？塩基？","酸","NH₃にH⁺を与えている"],
+  ["acidbase","HCl＋H₂O → Cl⁻＋H₃O⁺ で、H₂Oは酸？塩基？","塩基","HClからH⁺を受け取っている"],
+  ["acidbase","HCO₃⁻＋OH⁻ → CO₃²⁻＋H₂O で、HCO₃⁻は酸？塩基？","酸"],
+  ["acidbase","Cu(OH)₂＋2HCl → CuCl₂＋2H₂O で、Cu(OH)₂は酸？塩基？","塩基"],
+  ["acidbase","HNO₃の電離の式は？","HNO₃ → H⁺＋NO₃⁻"],
+  ["acidbase","Ba(OH)₂の電離の式は？","Ba(OH)₂ → Ba²⁺＋2OH⁻"],
+  ["acidbase","硫酸 H₂SO₄ の価数は？","2価"],
+  ["acidbase","酢酸 CH₃COOH の価数は？","1価"],
+  ["acidbase","リン酸 H₃PO₄ の価数は？","3価"],
+  ["acidbase","アンモニア NH₃ の価数は？","1価","H⁺を1個受け取りNH₄⁺になる"],
+  ["acidbase","水酸化カルシウム Ca(OH)₂ の価数は？","2価"],
+  ["acidbase","電解質が水溶液中で電離している程度は？","電離度"],
+  ["acidbase","0.20 mol溶かして0.0050 mol電離した酸の電離度は？","0.025（2.5%）"],
+  ["acidbase","1価の強酸を2つ挙げると？","塩化水素 HCl・硝酸 HNO₃"],
+  ["acidbase","2価の強酸は？","硫酸 H₂SO₄"],
+  ["acidbase","1価の強塩基を2つ挙げると？","水酸化ナトリウム NaOH・水酸化カリウム KOH"],
+  ["acidbase","2価の強塩基を2つ挙げると？","水酸化カルシウム Ca(OH)₂・水酸化バリウム Ba(OH)₂"],
+  ["acidbase","代表的な1価の弱塩基は？","アンモニア NH₃"],
+  ["acidbase","酸・塩基の強弱を決めるのは、価数と電離度のどちら？","電離度"],
+  ["acidbase","弱酸の濃度を小さくすると、電離度はどうなる？","大きくなる"],
+  ["ph","純水がわずかに電気を通すのはなぜ？","水分子の一部が電離しているから"],
+  ["ph","25℃の純水の[H⁺]は？","1.0×10⁻⁷ mol/L"],
+  ["ph","[H⁺]＝[OH⁻]の水溶液は何性？","中性"],
+  ["ph","[H⁺]を求める式は？","酸の価数×酸のモル濃度×電離度"],
+  ["ph","5.0×10⁻³ mol/Lの硫酸（電離度1）の[H⁺]は？","1.0×10⁻² mol/L"],
+  ["ph","[H⁺]＝1.0×10⁻³ mol/Lの水溶液のpHは？","3"],
+  ["ph","pHの日本語名は？","水素イオン指数"],
+  ["ph","塩基性の水溶液のpHは7より大きい？小さい？","大きい"],
+  ["ph","pHが2から1になると、[H⁺]は何倍？","10倍"],
+  ["ph","メチルオレンジの変色域は？","pH 3.1〜4.4","赤色 → 黄色"],
+  ["ph","フェノールフタレインの変色域は？","pH 8.0〜9.8","無色 → 赤色"],
+  ["ph","BTBの変色域は？","pH 6.0〜7.6","黄色 → 緑色 → 青色"],
+  ["ph","フェノールフタレインは塩基性で何色？","赤色"],
+  ["ph","メチルオレンジは酸性で何色？","赤色"],
+  ["ph","複数の指示薬をろ紙に染み込ませたものは？","万能pH試験紙"],
+  ["neutral","酸と塩基が互いの性質を打ち消し合う反応は？","中和反応"],
+  ["neutral","中和反応をイオン反応式で表すと？","H⁺＋OH⁻ → H₂O"],
+  ["neutral","酢酸と水酸化ナトリウムの中和反応式は？","CH₃COOH＋NaOH → CH₃COONa＋H₂O"],
+  ["neutral","塩酸と水酸化カルシウムの中和反応式は？","2HCl＋Ca(OH)₂ → CaCl₂＋2H₂O"],
+  ["neutral","硫酸と水酸化ナトリウムの中和反応式は？","H₂SO₄＋2NaOH → Na₂SO₄＋2H₂O"],
+  ["neutral","酸の陰イオンと塩基の陽イオンからできた化合物は？","塩"],
+  ["neutral","NaHCO₃のように酸のHが残っている塩は？","酸性塩"],
+  ["neutral","CaCl(OH)のように塩基のOHが残っている塩は？","塩基性塩"],
+  ["neutral","NaClは正塩・酸性塩・塩基性塩のどれ？","正塩"],
+  ["neutral","炭酸水素ナトリウムの水溶液は何性？","塩基性","分類は酸性塩"],
+  ["neutral","硫酸水素ナトリウムの水溶液は何性？","酸性"],
+  ["neutral","NH₄Clの水溶液は何性？","酸性","強酸＋弱塩基"],
+  ["neutral","CH₃COONaの水溶液は何性？","塩基性","弱酸＋強塩基"],
+  ["neutral","KNO₃の水溶液は何性？","中性","強酸＋強塩基"],
+  ["neutral","Na₂SO₃のもとの酸は？","H₂SO₃（亜硫酸）","弱酸＋強塩基 → 塩基性"],
+  ["neutral","CH₃COONaにHClを加えると何が生成する？","NaClと酢酸 CH₃COOH","弱酸の遊離"],
+  ["neutral","NH₄ClにNaOHを加えると発生する気体は？","アンモニア NH₃","弱塩基の遊離"],
+  ["neutral","NaClに濃硫酸を加えて加熱すると発生する気体は？","塩化水素 HCl","揮発性の酸の遊離"],
+  ["titration","中和の量的関係を式で表すと？","acV＝bc′V′","H⁺の物質量＝OH⁻の物質量"],
+  ["titration","0.10 mol/Lの硫酸で0.20 gのNaOH（式量40）を中和するのに必要な体積は？","25 mL","2×0.10×x/1000＝1×0.20/40"],
+  ["titration","弱酸を強塩基で中和するとき、量的関係は変わる？","変わらない","H⁺が次々に電離して中和される"],
+  ["titration","濃度が正確にわかっている溶液は？","標準溶液"],
+  ["titration","酸と塩基が過不足なく反応した点は？","中和点"],
+  ["titration","指示薬の変色で操作を終える点は？","終点"],
+  ["titration","一定体積の溶液を正確にはかり取る器具は？","ホールピペット"],
+  ["titration","滴下した溶液の体積をはかる器具は？","ビュレット"],
+  ["titration","溶液を正確に希釈するときに使う器具は？","メスフラスコ"],
+  ["titration","中和反応を行う器具は？","コニカルビーカー","三角フラスコでも代用できる"],
+  ["titration","ホールピペットとビュレットは、使う前にどうする？","共洗いする"],
+  ["titration","純水でぬれたまま使ってよい器具を2つ挙げると？","メスフラスコ・コニカルビーカー"],
+  ["titration","加熱乾燥してよい器具は？","コニカルビーカー"],
+  ["titration","体積をはかるガラス器具を加熱乾燥してはいけない理由は？","熱膨張で変形し、体積を正確にはかれなくなるから"],
+  ["titration","ビュレットの目盛りは上と下のどちらが0？","上"],
+  ["titration","液面のへこみの底のことを何という？","メニスカス"],
+  ["titration","中和点付近でpHが急激に変化することは？","pHジャンプ"],
+  ["titration","強酸－強塩基の中和滴定で使える指示薬は？","メチルオレンジ・フェノールフタレインのどちらも"],
+  ["titration","弱酸－強塩基の中和点の水溶液は何性？","塩基性","指示薬はフェノールフタレイン"],
+  ["titration","強酸－弱塩基の中和滴定で使う指示薬は？","メチルオレンジ"],
+  ["titration","塩基に酸を滴下したときの滴定曲線は右上がり？右下がり？","右下がり"],
+  ["exp","食酢中の酢酸の滴定に使う指示薬は？","フェノールフタレイン","弱酸－強塩基のため"],
+  ["exp","ビュレットの目盛りは何桁まで読む？","小数第2位（100分の1 mL）"],
+  ["exp","ビュレットに溶液を入れたあと、下部の何を抜く？","空気"],
+  ["exp","10倍希釈した食酢の酢酸が0.071 mol/Lなら、原液は？","0.71 mol/L"]
+];
+
+/* ---------- ユーティリティ ---------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc = s => s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function chOptions(sel){
+  sel.innerHTML = `<option value="all">すべての単元</option>` +
+    Object.entries(CH).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+}
+
+/* ---------- ルーティング ---------- */
+const VIEWS = ["summary","cloze","qa"];
+function route(){
+  const h = location.hash.slice(1);
+  const v = VIEWS.includes(h) ? h : "summary";
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on", el.id==="v-"+v));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{
+    if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  if(h.startsWith("ch-")){const t=document.getElementById(h); if(t) t.scrollIntoView();}
+  else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- 赤シート ---------- */
+const sheetBtn = $("#sheetBtn");
+function setSheet(on){
+  document.body.classList.toggle("sheet",on);
+  sheetBtn.setAttribute("aria-pressed",on);
+  document.querySelectorAll("mark.open").forEach(m=>m.classList.remove("open"));
+  store.set("kagaku-sheet",on);
+}
+sheetBtn.addEventListener("click",()=>setSheet(!document.body.classList.contains("sheet")));
+document.addEventListener("click",e=>{
+  const m = e.target.closest("mark");
+  if(m && document.body.classList.contains("sheet")) m.classList.toggle("open");
+});
+
+/* ---------- 穴埋め ---------- */
+let clozeOrder = CLOZE.map((_,i)=>i);
+function renderCloze(){
+  const ch = $("#clozeCh").value;
+  $("#clozeList").innerHTML = clozeOrder.map(i=>CLOZE[i]).filter(c=>ch==="all"||c[0]===ch).map(([c,s])=>{
+    const html = esc(s).replace(/\[([^\]]+)\]/g,(_,a)=>`<button class="blank" aria-label="答えを見る">${a}</button>`);
+    return `<li><span class="chlabel">${CH[c]}</span>${html}</li>`;
+  }).join("");
+}
+$("#clozeList").addEventListener("click",e=>{
+  const b=e.target.closest(".blank"); if(!b) return;
+  b.classList.toggle("open"); b.setAttribute("aria-label", b.classList.contains("open")?"答えを隠す":"答えを見る");
+});
+$("#clozeCh").addEventListener("change",renderCloze);
+$("#clozeShow").addEventListener("click",()=>document.querySelectorAll(".blank").forEach(b=>b.classList.add("open")));
+$("#clozeHide").addEventListener("click",()=>document.querySelectorAll(".blank").forEach(b=>b.classList.remove("open")));
+$("#clozeShuffle").addEventListener("click",()=>{clozeOrder=shuffle(clozeOrder); renderCloze();});
+$("#clozeReset").addEventListener("click",()=>{clozeOrder=CLOZE.map((_,i)=>i); renderCloze();});
+
+/* ---------- 一問一答 ---------- */
+let known = new Set(store.get("kagaku-known",[]));
+let deck = [], pos = 0, revealed = false;
+function pool(){
+  const ch=$("#qaCh").value, mode=$("#qaMode").value;
+  return QA.map((q,i)=>i).filter(i=>(ch==="all"||QA[i][0]===ch)&&(mode==="all"||!known.has(i)));
+}
+function newDeck(){deck=shuffle(pool()); pos=0; revealed=false; renderQA();}
+function renderQA(){
+  const ch=$("#qaCh").value;
+  const total = QA.filter(q=>ch==="all"||q[0]===ch).length;
+  const done = QA.filter((q,i)=>(ch==="all"||q[0]===ch)&&known.has(i)).length;
+  $("#qaBar").style.width = total? (done/total*100)+"%" : "0";
+  $("#qaStat").textContent = `覚えた問題 ${done} / ${total}`;
+  const box=$("#qaBox");
+  if(pos>=deck.length){
+    box.innerHTML = `<div class="card"><div class="empty">${deck.length? "このセットは終わりです。":"この範囲はすべて覚えました。"}<br><br>
+      <button class="btn main" id="qaAgain">${deck.length?"もう一周する":"すべての問題で復習する"}</button></div></div>`;
+    $("#qaAgain").onclick=()=>{ if(!deck.length) $("#qaMode").value="all"; newDeck(); };
+    return;
+  }
+  const i=deck[pos], [c,q,a,note]=QA[i];
+  box.innerHTML = `<div class="card">
+    <div class="meta"><span>${CH[c]}</span><span>${pos+1} / ${deck.length}</span></div>
+    <div class="qq">${esc(q)}</div>
+    <div class="ans" aria-live="polite">${revealed? esc(a)+(note?`<small>${esc(note)}</small>`:""):""}</div>
+    <div class="row">${revealed
+      ? `<button class="btn" id="qaNo">もう一回</button><button class="btn main" id="qaYes">覚えた</button>`
+      : `<button class="btn main" id="qaShow">答えを見る</button>`}</div></div>`;
+  if(revealed){
+    $("#qaYes").onclick=()=>{known.add(i); store.set("kagaku-known",[...known]); pos++; revealed=false; renderQA();};
+    $("#qaNo").onclick=()=>{deck.push(i); pos++; revealed=false; renderQA();};
+  } else $("#qaShow").onclick=()=>{revealed=true; renderQA();};
+}
+$("#qaCh").addEventListener("change",newDeck);
+$("#qaMode").addEventListener("change",newDeck);
+$("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記録をすべて消しますか？")){known=new Set(); store.set("kagaku-known",[]); newDeck();} });
+
+/* ---------- 初期化 ---------- */
+chOptions($("#clozeCh")); chOptions($("#qaCh"));
+renderCloze(); newDeck();
+if(store.get("kagaku-sheet",false)) setSheet(true);
+route();
+</script>
+</body>
+</html>
