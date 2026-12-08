@@ -172,6 +172,20 @@ body.sum-on.scrolled .totop{display:block}
   #v-summary table.cards td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;color:var(--sub);margin-top:4px}
   #v-summary table.cards td:last-child{padding-bottom:10px}
 }
+
+/* ===== 公式一覧 ===== */
+#v-formula .fcard{border:1px solid var(--rule);border-left:6px solid var(--navy);border-radius:10px;background:var(--sheet);padding:14px 16px;margin:0 0 16px}
+#v-formula .fcard h3{font-size:1.05rem;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#v-formula .fcard h3 .no{display:inline-block;min-width:1.8em;text-align:center;background:var(--navy);color:var(--sheet);border-radius:999px;font-size:.8rem;padding:1px 8px}
+#v-formula .fm{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.25rem;line-height:1.7;text-align:center;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 8px;margin:8px 0;overflow-wrap:anywhere}
+#v-formula .fm small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:400;font-size:.85rem;color:var(--sub)}
+#v-formula .sym{margin:6px 0;padding-left:1.2em;font-size:.93rem;line-height:1.7}
+#v-formula .ex{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px;font-size:.95rem;line-height:1.8}
+#v-formula .ex b{color:var(--navy)}
+#v-formula .tag{display:inline-block;font-size:.72rem;border:1px solid var(--rule);border-radius:999px;padding:0 8px;color:var(--sub);font-weight:400}
+#v-formula .fnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+#v-formula .fnav a{display:block;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:.88rem}
+#v-formula h2.fh{font-size:1.2rem;margin:1.8em 0 .7em;padding-bottom:4px;border-bottom:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -181,6 +195,7 @@ body.sum-on.scrolled .totop{display:block}
   </div>
   <nav class="tabs" aria-label="ページ切り替え">
     <a href="#summary">まとめ</a>
+    <a href="#formula">公式</a>
     <a href="#cloze">穴埋め</a>
     <a href="#qa">一問一答</a>
   </nav>
@@ -499,8 +514,67 @@ body.sum-on.scrolled .totop{display:block}
     <div class="progress"><span id="qaBar"></span></div>
     <div class="stat" id="qaStat"></div>
   </div>
+<!-- ===== 公式 ===== -->
+  <div class="view" id="v-formula">
+    <div class="hero"><h1><span class="yr">FORMULAS</span>公式一覧</h1>
+      <p>酸と塩基の範囲で使う公式をまとめました。例題の答えは赤色で、上の「赤シート」を押すと隠れます（タップで1つずつ確認）。</p></div>
+    <ul class="fnav"><li><a href="#formula" data-go="g1">酸・塩基と電離度</a></li><li><a href="#formula" data-go="g2">pH</a></li><li><a href="#formula" data-go="g3">中和と滴定</a></li><li><a href="#formula" data-go="g4">濃度の計算</a></li><li><a href="#formula" data-go="g5">指示薬の表</a></li></ul>
+    <h2 class="fh" id="g1">① 酸・塩基と電離度</h2>
+
+    <div class="fcard" id="f1"><h3><span class="no">1</span>電離度</h3>
+      <div class="fm">α ＝ 電離した酸（塩基）の物質量 ÷ 溶けた酸（塩基）の物質量</div><ul class="sym"><li>α：電離度（0〜1）。モル濃度どうしの比でもよい</li><li>強酸・強塩基は α≒1、弱酸・弱塩基は α が小さい（濃度が小さいほど大きくなる）</li></ul>
+      <div class="ex"><b>例</b> 酢酸 0.50 mol を溶かしたら 0.010 mol が電離した。<br>α ＝ 0.010 ÷ 0.50 ＝ <mark>0.020</mark>（2.0％）</div></div>
+
+    <div class="fcard" id="f2"><h3><span class="no">2</span>水素イオン濃度（酸）</h3>
+      <div class="fm">[H⁺] ＝ 酸の価数 × 酸のモル濃度 × 電離度 〔mol/L〕</div><ul class="sym"><li>価数：HCl 1価、H₂SO₄ 2価、H₃PO₄ 3価（強弱とは関係ない）</li></ul>
+      <div class="ex"><b>例</b> 5.0×10⁻³ mol/L の硫酸（2価、α＝1）<br>[H⁺] ＝ 2 × 5.0×10⁻³ × 1 ＝ <mark>1.0×10⁻² mol/L</mark><br><b>例</b> 0.10 mol/L の酢酸（1価、α＝0.010）<br>[H⁺] ＝ 1 × 0.10 × 0.010 ＝ <mark>1.0×10⁻³ mol/L</mark></div></div>
+
+    <div class="fcard" id="f3"><h3><span class="no">3</span>水酸化物イオン濃度（塩基）</h3>
+      <div class="fm">[OH⁻] ＝ 塩基の価数 × 塩基のモル濃度 × 電離度 〔mol/L〕</div><ul class="sym"><li>価数：NaOH 1価、Ca(OH)₂ 2価、NH₃ 1価（受け取る H⁺ の数）</li></ul>
+      <div class="ex"><b>例</b> 0.010 mol/L の水酸化バリウム（2価、α＝1）<br>[OH⁻] ＝ 2 × 0.010 × 1 ＝ <mark>2.0×10⁻² mol/L</mark></div></div>
+<h2 class="fh" id="g2">② 水素イオン濃度と pH</h2>
+
+    <div class="fcard" id="f4"><h3><span class="no">4</span>pH の定義</h3>
+      <div class="fm">[H⁺] ＝ 10⁻ⁿ mol/L のとき、pH ＝ n</div><ul class="sym"><li>pH ＜ 7：酸性　pH ＝ 7：中性　pH ＞ 7：塩基性</li><li>pH が 1 小さくなると [H⁺] は 10 倍になる</li><li>純水（25℃）：[H⁺] ＝ [OH⁻] ＝ 1.0×10⁻⁷ mol/L → pH ＝ 7</li></ul>
+      <div class="ex"><b>例</b> [H⁺] ＝ 1.0×10⁻² mol/L → pH ＝ <mark>2</mark><br><b>例</b> [H⁺] ＝ 1.0×10⁻³ mol/L の酢酸 → pH ＝ <mark>3</mark><br><b>例</b> pH 3 の水溶液は pH 5 の水溶液より [H⁺] が <mark>100倍</mark> 大きい</div></div>
+
+    <div class="fcard" id="f5"><h3><span class="no">5</span>水のイオン積 <span class="tag">補足</span></h3>
+      <div class="fm">[H⁺] × [OH⁻] ＝ 1.0×10⁻¹⁴ (mol/L)²　（25℃）</div><ul class="sym"><li>一方がわかれば他方もわかる。塩基の pH を求めるときに使う</li><li>pH ＋ pOH ＝ 14（[OH⁻]＝10⁻ᵐ のとき pOH＝m）</li></ul>
+      <div class="ex"><b>例</b> 0.010 mol/L の NaOH（1価、α＝1）<br>[OH⁻] ＝ 1.0×10⁻² → [H⁺] ＝ 1.0×10⁻¹⁴ ÷ 1.0×10⁻² ＝ <mark>1.0×10⁻¹² mol/L</mark> → pH ＝ <mark>12</mark></div></div>
+<h2 class="fh" id="g3">③ 中和と滴定</h2>
+
+    <div class="fcard" id="f6"><h3><span class="no">6</span>中和の量的関係</h3>
+      <div class="fm">a × c × V ＝ b × c′ × V′</div><ul class="sym"><li>酸：a 価、c mol/L、V L　塩基：b 価、c′ mol/L、V′ L</li><li>（酸から出る H⁺ の物質量）＝（塩基から出る OH⁻ の物質量）</li><li>体積は左右で同じ単位（mL どうし）なら換算せずに使える</li><li>弱酸を強塩基で中和しても、この関係は変わらない</li></ul>
+      <div class="ex"><b>例</b> 0.10 mol/L の塩酸 20 mL をちょうど中和する 0.050 mol/L の水酸化バリウム水溶液 x mL<br>1 × 0.10 × 20 ＝ 2 × 0.050 × x → x ＝ <mark>20 mL</mark></div></div>
+
+    <div class="fcard" id="f7"><h3><span class="no">7</span>物質量とモル濃度</h3>
+      <div class="fm">物質量 n〔mol〕＝ モル濃度 c〔mol/L〕× 体積 V〔L〕</div><ul class="sym"><li>mL を L に直す：V〔L〕＝ V〔mL〕÷ 1000</li><li>質量から求める：n ＝ 質量〔g〕÷ 式量（分子量・モル質量）</li></ul>
+      <div class="ex"><b>例</b> 水酸化ナトリウム 0.20 g（式量40）の物質量 ＝ 0.20 ÷ 40 ＝ <mark>5.0×10⁻³ mol</mark><br><b>例</b> 0.10 mol/L の硫酸 x mL で上の NaOH を中和：2 × 0.10 × x/1000 ＝ 1 × 5.0×10⁻³ → x ＝ <mark>25 mL</mark></div></div>
+
+    <div class="fcard" id="f8"><h3><span class="no">8</span>滴定の結果の平均</h3>
+      <div class="fm">V ＝ （滴下量の合計）÷ 回数</div><ul class="sym"><li>数回くり返して平均する（大きく外れた値は除く）</li><li>ビュレットは 1/100 mL（小数第2位）まで読む。滴下量＝滴下後の目盛り − 滴下前の目盛り</li></ul>
+      <div class="ex"><b>例</b> 7.08 mL、7.10 mL、7.12 mL → 平均 ＝ <mark>7.10 mL</mark></div></div>
+<h2 class="fh" id="g4">④ 濃度の計算</h2>
+
+    <div class="fcard" id="f9"><h3><span class="no">9</span>希釈</h3>
+      <div class="fm">c₁ × V₁ ＝ c₂ × V₂　（希釈の前後で溶質の物質量は変わらない）</div><ul class="sym"><li>c₁、V₁：希釈前の濃度と体積　c₂、V₂：希釈後の濃度と体積</li><li>10 mL を 100 mL にうすめる → 10倍希釈（濃度は 1/10）</li><li>メスフラスコ・コニカルビーカーは純水でぬれていても、溶質の物質量は変わらないので結果に影響しない</li></ul>
+      <div class="ex"><b>例</b> 0.50 mol/L の溶液 10 mL を水で 100 mL にした。<br>c₂ ＝ 0.50 × 10 ÷ 100 ＝ <mark>0.050 mol/L</mark></div></div>
+
+    <div class="fcard" id="f10"><h3><span class="no">10</span>食酢の滴定の計算（食酢中の酢酸）</h3>
+      <div class="fm">希釈した食酢の濃度 X ＝ b × c′ × V′ ÷ （a × V）<br>原液の濃度 ＝ X × 希釈倍率</div><ul class="sym"><li>a：酢酸の価数（1）　V：ホールピペットではかった食酢の体積　c′、V′：NaOH の濃度と滴下量</li><li>質量パーセント濃度 ＝ 溶質の質量 ÷ 溶液の質量 × 100</li><li>溶質の質量〔g〕＝ モル濃度〔mol/L〕× 体積〔L〕× モル質量〔g/mol〕</li></ul>
+      <div class="ex"><b>例</b> 10倍に希釈した食酢 10 mL を 0.10 mol/L の NaOH 7.10 mL で中和した。<br>1 × X × 10 ＝ 1 × 0.10 × 7.10 → X ＝ <mark>0.071 mol/L</mark><br>原液の濃度 ＝ 0.071 × 10 ＝ <mark>0.71 mol/L</mark><br>原液 1 L（密度 1.0 g/cm³ ＝ 1000 g）中の酢酸（分子量60）＝ 0.71 × 60 ＝ 42.6 g<br>質量パーセント濃度 ＝ 42.6 ÷ 1000 × 100 ≒ <mark>4.3％</mark></div></div>
+<h2 class="fh" id="g5">⑤ 指示薬の変色域（暗記）</h2>
+    <div class="fcard"><div class="tw"><table>
+      <tr><th>指示薬</th><th>変色域（pH）</th><th>酸性側 → 塩基性側</th><th>使える滴定</th></tr>
+      <tr><td>メチルオレンジ（MO）</td><td>3.1〜4.4</td><td><mark>赤色</mark> → <mark>黄色</mark></td><td>強酸－強塩基、強酸－弱塩基</td></tr>
+      <tr><td>メチルレッド（MR）</td><td>4.2〜6.2</td><td>赤色 → 黄色</td><td>—</td></tr>
+      <tr><td>ブロモチモールブルー（BTB）</td><td>6.0〜7.6</td><td>黄色 → <mark>緑色</mark> → <mark>青色</mark></td><td>—</td></tr>
+      <tr><td>フェノールフタレイン（PP）</td><td>8.0〜9.8</td><td><mark>無色</mark> → <mark>赤色</mark></td><td>強酸－強塩基、弱酸－強塩基</td></tr>
+    </table></div>
+    <div class="ex">中和点の水溶液：強酸－強塩基は<mark>中性</mark>、弱酸－強塩基は<mark>塩基性</mark>、強酸－弱塩基は<mark>酸性</mark>。弱酸－弱塩基はpHジャンプが小さく、指示薬が使えない。</div></div>
+  </div>
 </main>
-<footer>化学基礎 授業プリント（2章 酸と塩基）をもとに作成した自習用まとめ</footer>
+<footer>化学基礎 授業プリント（2章 酸と塩基）をもとに作成した自習用まとめ（公式一覧つき）</footer>
 
 <script>
 const CH = {
@@ -676,7 +750,7 @@ function chOptions(sel){
 }
 
 /* ---------- ルーティング ---------- */
-const VIEWS = ["summary","cloze","qa"];
+const VIEWS = ["summary","formula","cloze","qa"];
 function route(){
   const h = location.hash.slice(1);
   const v = VIEWS.includes(h) ? h : "summary";
@@ -688,6 +762,7 @@ function route(){
   else window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
+document.querySelectorAll("#v-formula .fnav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault(); history.replaceState(null,"","#formula"); route(); const t=document.getElementById(a.dataset.go); if(t) t.scrollIntoView({behavior:"smooth"});}));
 
 /* ---------- 赤シート ---------- */
 const sheetBtn = $("#sheetBtn");
