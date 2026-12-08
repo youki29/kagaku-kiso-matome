@@ -186,6 +186,16 @@ body.sum-on.scrolled .totop{display:block}
 #v-formula .fnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
 #v-formula .fnav a{display:block;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:.88rem}
 #v-formula h2.fh{font-size:1.2rem;margin:1.8em 0 .7em;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+
+/* ===== 練習問題 ===== */
+#v-practice .pq{border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:14px 16px;margin:0 0 14px}
+#v-practice .pq .meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.82rem;margin-bottom:6px}
+#v-practice .pq .qt{font-weight:700;line-height:1.8}
+#v-practice .pq .ansbox{margin-top:10px;padding:10px 12px;border-left:4px solid var(--red);background:var(--paper);border-radius:0 8px 8px 0;line-height:1.8}
+#v-practice .pq .ansbox .ex{margin-top:6px;color:var(--sub);font-size:.92rem;border-top:1px dashed var(--rule);padding-top:6px}
+#v-practice .pq .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#v-practice .pq.ok{border-color:#1F9D5A}
+#v-practice .stat{margin:4px 0 12px}
 </style>
 </head>
 <body>
@@ -196,6 +206,7 @@ body.sum-on.scrolled .totop{display:block}
   <nav class="tabs" aria-label="ページ切り替え">
     <a href="#summary">まとめ</a>
     <a href="#formula">公式</a>
+    <a href="#practice">練習</a>
     <a href="#cloze">穴埋め</a>
     <a href="#qa">一問一答</a>
   </nav>
@@ -573,6 +584,19 @@ body.sum-on.scrolled .totop{display:block}
     </table></div>
     <div class="ex">中和点の水溶液：強酸－強塩基は<mark>中性</mark>、弱酸－強塩基は<mark>塩基性</mark>、強酸－弱塩基は<mark>酸性</mark>。弱酸－弱塩基はpHジャンプが小さく、指示薬が使えない。</div></div>
   </div>
+  <!-- ===== 練習問題 ===== -->
+  <div class="view" id="v-practice">
+    <div class="hero"><h1><span class="yr">PRACTICE</span>練習問題</h1>
+      <p>公式を使う計算問題と、実験・器具の問題です。紙に解いてから「答えを見る」を押し、「できた」か「もう一回」を選びます。記録はこのブラウザに保存されます。</p></div>
+    <div class="tools">
+      <select id="prCh" aria-label="分野を選ぶ"></select>
+      <select id="prMode" aria-label="出題範囲"><option value="all">すべての問題</option><option value="todo">できていない問題だけ</option></select>
+      <button class="btn" id="prReset">記録をリセット</button>
+    </div>
+    <div class="progress"><span id="prBar"></span></div>
+    <div class="stat" id="prStat"></div>
+    <div id="prList"></div>
+  </div>
 </main>
 <footer>化学基礎 授業プリント（2章 酸と塩基）をもとに作成した自習用まとめ（公式一覧つき）</footer>
 
@@ -750,7 +774,7 @@ function chOptions(sel){
 }
 
 /* ---------- ルーティング ---------- */
-const VIEWS = ["summary","formula","cloze","qa"];
+const VIEWS = ["summary","formula","practice","cloze","qa"];
 function route(){
   const h = location.hash.slice(1);
   const v = VIEWS.includes(h) ? h : "summary";
@@ -838,6 +862,30 @@ $("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記�
 /* ---------- 初期化 ---------- */
 chOptions($("#clozeCh")); chOptions($("#qaCh"));
 renderCloze(); newDeck();
+
+/* ---------- 練習問題 ---------- */
+const PG = {"a": "A 価数・電離度・[H⁺]・[OH⁻]", "b": "B pH", "c": "C 中和の計算", "d": "D 濃度・希釈・食酢の滴定", "e": "E 実験・器具・指示薬"};
+const PR = [["a", "次の酸・塩基の価数を答えよ。<br>(1) H₃PO₄　(2) Ba(OH)₂　(3) NH₃", "(1) <mark>3価</mark>　(2) <mark>2価</mark>　(3) <mark>1価</mark>", "価数は、酸なら出せる H⁺ の数、塩基なら出せる OH⁻（または受け取れる H⁺）の数。NH₃ は H⁺ を1つ受け取って NH₄⁺ になるので1価。"], ["a", "酸を 0.40 mol 溶かしたところ、0.0080 mol が電離した。この酸の電離度 α を求めよ。", "α ＝ <mark>0.020</mark>", "α ＝ 電離した物質量 ÷ 溶けた物質量 ＝ 0.0080 ÷ 0.40 ＝ 0.020"], ["a", "0.020 mol/L の硫酸（電離度1）の [H⁺] を求めよ。", "[H⁺] ＝ <mark>4.0×10⁻² mol/L</mark>", "硫酸は2価。[H⁺] ＝ 2 × 0.020 × 1 ＝ 0.040 ＝ 4.0×10⁻² mol/L"], ["a", "0.0050 mol/L の水酸化カルシウム水溶液（電離度1）の [OH⁻] を求めよ。", "[OH⁻] ＝ <mark>1.0×10⁻² mol/L</mark>", "Ca(OH)₂ は2価。[OH⁻] ＝ 2 × 0.0050 × 1 ＝ 1.0×10⁻² mol/L"], ["a", "0.50 mol/L の酢酸（1価）の電離度が 0.020 のとき、[H⁺] を求めよ。", "[H⁺] ＝ <mark>1.0×10⁻² mol/L</mark>", "[H⁺] ＝ 1 × 0.50 × 0.020 ＝ 0.010 ＝ 1.0×10⁻² mol/L"], ["b", "[H⁺] ＝ 1.0×10⁻⁴ mol/L の水溶液の pH を答えよ。また、酸性・中性・塩基性のどれか。", "pH ＝ <mark>4</mark>、<mark>酸性</mark>", "[H⁺] ＝ 10⁻ⁿ のとき pH ＝ n。pH ＜ 7 は酸性。"], ["b", "0.0010 mol/L の塩酸（電離度1）の pH を求めよ。", "pH ＝ <mark>3</mark>", "塩酸は1価。[H⁺] ＝ 1 × 0.0010 × 1 ＝ 1.0×10⁻³ mol/L → pH ＝ 3"], ["b", "0.050 mol/L の酢酸（電離度 0.020）の pH を求めよ。", "pH ＝ <mark>3</mark>", "[H⁺] ＝ 1 × 0.050 × 0.020 ＝ 1.0×10⁻³ mol/L → pH ＝ 3"], ["b", "0.10 mol/L の水酸化ナトリウム水溶液（電離度1）の pH を求めよ。（水のイオン積を使う）", "pH ＝ <mark>13</mark>", "[OH⁻] ＝ 1 × 0.10 × 1 ＝ 1.0×10⁻¹ mol/L。[H⁺] ＝ 1.0×10⁻¹⁴ ÷ 1.0×10⁻¹ ＝ 1.0×10⁻¹³ mol/L → pH ＝ 13"], ["b", "pH 2 の水溶液は、pH 5 の水溶液の何倍の [H⁺] をもつか。", "<mark>1000倍</mark>", "pH が 1 小さくなると [H⁺] は 10 倍。差は 3 なので 10³ ＝ 1000 倍。"], ["c", "0.10 mol/L の塩酸 30 mL をちょうど中和するのに、0.15 mol/L の水酸化ナトリウム水溶液は何 mL 必要か。", "<mark>20 mL</mark>", "a c V ＝ b c′ V′ より 1 × 0.10 × 30 ＝ 1 × 0.15 × x → 3.0 ＝ 0.15x → x ＝ 20"], ["c", "0.20 mol/L の硫酸 10 mL をちょうど中和するのに、0.10 mol/L の水酸化ナトリウム水溶液は何 mL 必要か。", "<mark>40 mL</mark>", "硫酸は2価。2 × 0.20 × 10 ＝ 1 × 0.10 × x → 4.0 ＝ 0.10x → x ＝ 40"], ["c", "0.050 mol/L の水酸化カルシウム水溶液 20 mL をちょうど中和するのに、0.10 mol/L の塩酸は何 mL 必要か。", "<mark>20 mL</mark>", "Ca(OH)₂ は2価。2 × 0.050 × 20 ＝ 1 × 0.10 × x → 2.0 ＝ 0.10x → x ＝ 20"], ["c", "濃度不明の酢酸水溶液 10 mL を中和するのに、0.10 mol/L の水酸化ナトリウム水溶液が 12.0 mL 必要だった。酢酸の濃度は何 mol/L か。", "<mark>0.12 mol/L</mark>", "1 × c × 10 ＝ 1 × 0.10 × 12.0 → c ＝ 0.12。酢酸は弱酸だが、中和の量的関係には影響しない。"], ["c", "0.20 mol/L の硫酸 x mL で、水酸化ナトリウム 0.40 g（式量40）をちょうど中和する。x を求めよ。", "x ＝ <mark>25 mL</mark>", "NaOH の物質量 ＝ 0.40 ÷ 40 ＝ 0.010 mol。2 × 0.20 × x/1000 ＝ 1 × 0.010 → x ＝ 25"], ["d", "水酸化ナトリウム 1.0 g（式量40）を水に溶かして 250 mL にした。モル濃度は何 mol/L か。", "<mark>0.10 mol/L</mark>", "物質量 ＝ 1.0 ÷ 40 ＝ 0.025 mol。体積 ＝ 0.250 L。c ＝ 0.025 ÷ 0.250 ＝ 0.10 mol/L"], ["d", "1.0 mol/L の塩酸 20 mL に水を加えて 200 mL にした。濃度は何 mol/L か。また何倍希釈か。", "<mark>0.10 mol/L</mark>、<mark>10倍</mark>", "c₁V₁ ＝ c₂V₂ より 1.0 × 20 ＝ c₂ × 200 → c₂ ＝ 0.10。200 ÷ 20 ＝ 10倍。"], ["d", "10倍に希釈した食酢 10 mL を、0.10 mol/L の水酸化ナトリウム水溶液 8.00 mL で中和した。(1) 希釈した食酢の酢酸の濃度、(2) 食酢原液の酢酸の濃度、(3) 原液の酢酸の質量パーセント濃度（酢酸の分子量60、原液の密度1.0 g/cm³）を求めよ。", "(1) <mark>0.080 mol/L</mark>　(2) <mark>0.80 mol/L</mark>　(3) <mark>4.8％</mark>", "(1) 1 × X × 10 ＝ 1 × 0.10 × 8.00 → X ＝ 0.080<br>(2) 0.080 × 10 ＝ 0.80 mol/L<br>(3) 原液 1 L ＝ 1000 g 中の酢酸 ＝ 0.80 × 60 ＝ 48 g → 48 ÷ 1000 × 100 ＝ 4.8％"], ["e", "ホールピペットが純水でぬれていた。そのまま使ってよいか。理由も答えよ。", "<mark>だめ</mark>。使う溶液で<mark>共洗い</mark>してから使う。", "純水でぬれたままだと、はかり取る溶液が薄まり、物質量が変わってしまう。"], ["e", "メスフラスコやコニカルビーカーが純水でぬれていても、結果に影響しないのはなぜか。", "溶質の<mark>物質量</mark>はすでに決まっていて、純水が加わっても変わらないから。", "メスフラスコは標線まで水を入れて濃度を決めるし、コニカルビーカーには物質量が決まった量の溶液を入れるだけなので、純水が加わっても溶質の物質量は変わらない。"], ["e", "体積を正確にはかるガラス器具を加熱乾燥してはいけない理由を答えよ。", "ガラスが<mark>熱膨張</mark>して変形し、体積を正確にはかれなくなるから。", ""], ["e", "弱酸（酢酸）を強塩基（NaOH）で滴定するとき、使う指示薬は何か。また、その理由を答えよ。", "<mark>フェノールフタレイン</mark>。中和点の水溶液が<mark>塩基性</mark>で、pHジャンプが塩基性側（約7〜11）にあるから。", "フェノールフタレインの変色域は pH 8.0〜9.8（無色→赤色）で、塩基性側のpHジャンプの範囲に入る。"], ["e", "強酸を弱塩基（アンモニア水）で滴定するとき、中和点の水溶液の性質と、使う指示薬を答えよ。", "<mark>酸性</mark>、<mark>メチルオレンジ</mark>", "生じる塩（塩化アンモニウム）の水溶液は酸性。pHジャンプが酸性側（約3〜7）にあり、変色域 pH 3.1〜4.4 のメチルオレンジが使える。"], ["e", "ビュレットの目盛りの読み方で正しいのは？「上が0で下が大きい」「上が大きく下が0」", "<mark>上が0で下が大きい</mark>", "滴下前後の目盛りの差が、滴下した体積になる。小数第2位（1/100 mL）まで読む。"]];
+let prDone = new Set(store.get("kagaku-practice-done",[]));
+let prOpen = new Set();
+function renderPractice(){
+  const g=$("#prCh").value, mode=$("#prMode").value;
+  const idx=PR.map((x,i)=>i).filter(i=>(g==="all"||PR[i][0]===g)&&(mode==="all"||!prDone.has(i)));
+  const tot=PR.filter(x=>g==="all"||x[0]===g).length, dn=PR.filter((x,i)=>(g==="all"||x[0]===g)&&prDone.has(i)).length;
+  $("#prBar").style.width=tot?dn/tot*100+"%":"0"; $("#prStat").textContent=`できた問題 ${dn} / ${tot}`;
+  $("#prList").innerHTML = idx.length ? idx.map(i=>{const [gk,q,a,e]=PR[i], open=prOpen.has(i);
+    return `<div class="pq${prDone.has(i)?" ok":""}" data-i="${i}"><div class="meta"><span>${PG[gk]}</span><span>問${i+1}</span></div><div class="qt">${q}</div>
+    ${open?`<div class="ansbox"><b>答え</b>　${a}${e?`<div class="ex">${e}</div>`:""}</div><div class="btns"><button class="btn main" data-act="ok">できた</button><button class="btn" data-act="again">もう一回</button></div>`:`<div class="btns"><button class="btn main" data-act="show">答えを見る</button></div>`}</div>`}).join("")
+    : `<div class="box">この範囲は、すべてできました。「すべての問題」で復習できます。</div>`;
+}
+$("#prList").addEventListener("click",e=>{const b=e.target.closest("button[data-act]"); if(!b) return; const i=+b.closest(".pq").dataset.i, act=b.dataset.act;
+  if(act==="show") prOpen.add(i);
+  else {prOpen.delete(i); if(act==="ok") prDone.add(i); else prDone.delete(i); store.set("kagaku-practice-done",[...prDone]);}
+  renderPractice();});
+$("#prCh").innerHTML='<option value="all">すべての分野</option>'+Object.entries(PG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#prCh").addEventListener("change",renderPractice); $("#prMode").addEventListener("change",renderPractice);
+$("#prReset").addEventListener("click",()=>{ if(confirm("「できた」の記録をすべて消しますか？")){prDone=new Set(); prOpen.clear(); store.set("kagaku-practice-done",[]); renderPractice();} });
+renderPractice();
 if(store.get("kagaku-sheet",false)) setSheet(true);
 route();
 </script>
